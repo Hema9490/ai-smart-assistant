@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand">🤖 {{ app_name }}</span>
+    <a href="/dashboard" class="nav-link">Dashboard →</a>
+  </nav>
+
+  <main class="layout">
+    <section class="panel docs-panel">
+      <h2>Knowledge Base</h2>
+      <form id="doc-form">
+        <input type="text" id="doc-title" placeholder="Document title" required>
+        <textarea id="doc-content" rows="6" placeholder="Paste text content here..." required></textarea>
+        <button type="submit">Add Document</button>
+      </form>
+      <div id="doc-status" class="status"></div>
+      <ul id="doc-list" class="doc-list"></ul>
+    </section>
+
+    <section class="panel chat-panel">
+      <h2>Ask the Assistant</h2>
+      <div id="chat-window" class="chat-window">
+        <div class="msg assistant">
+          Hi! Add a document on the left, then ask me questions about it.
+        </div>
+      </div>
+      <form id="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

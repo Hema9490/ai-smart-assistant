@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }} · Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand">🤖 {{ app_name }}</span>
+    <a href="/" class="nav-link">← Chat</a>
+  </nav>
+
+  <main class="dashboard">
+    <h2>Analytics Dashboard</h2>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-documents">–</span>
+        <span class="stat-label">Documents</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-chunks">–</span>
+        <span class="stat-label">Indexed Chunks</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-questions">–</span>
+        <span class="stat-label">Questions Asked</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-latency">–</span>
+        <span class="stat-label">Avg Response (ms)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-fallback">–</span>
+        <span class="stat-label">Fallback Mode Rate</span>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Questions per Day</h3>
+      <canvas id="trendChart" height="90"></canvas>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
