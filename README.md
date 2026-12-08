@@ -1,4 +1,7 @@
 # AI Smart Assistant with Dashboard
+**Live demo:** https://ai-smart-assistant-1-7nfr.onrender.com
+(Free Render plan: the first load can take up to 50 seconds, and demo data resets when the app restarts.)
+
 
 A retrieval-augmented-generation (RAG) chat assistant with an analytics dashboard.
 Upload documents, ask questions about them in natural language, and track usage
